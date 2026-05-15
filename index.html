@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Filter Studio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0f172a;color:white;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+.wrap{background:#1e293b;padding:20px;border-radius:12px;width:100%;max-width:450px}
+h2{text-align:center;margin-bottom:15px;color:#ec4899}
+img{width:100%;height:200px;object-fit:cover;border-radius:8px;margin-bottom:15px;transition:0.2s}
+.controls{display:grid;gap:10px;margin-bottom:15px}
+label{font-size:13px;color:#94a3b8;display:flex;justify-content:space-between}
+input{width:60%;accent-color:#ec4899}
+.code{background:#0b1120;padding:10px;border-radius:8px;font-family:monospace;font-size:13px;color:#10b981;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h2>🎨 CSS Filter Studio</h2>
+  <img id="img" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" crossorigin="anonymous">
+  <div class="controls">
+    <label>Brightness <input type="range" id="bright" min="0" max="200" value="100"></label>
+    <label>Contrast <input type="range" id="contrast" min="0" max="200" value="100"></label>
+    <label>Blur (px) <input type="range" id="blur" min="0" max="10" step="0.5" value="0"></label>
+    <label>Hue (deg) <input type="range" id="hue" min="0" max="360" value="0"></label>
+  </div>
+  <div class="code" id="css"></div>
+</div>
+<script>
+const img=document.getElementById('img');
+function update(){
+  const b=document.getElementById('bright').value;
+  const c=document.getElementById('contrast').value;
+  const bl=document.getElementById('blur').value;
+  const h=document.getElementById('hue').value;
+  const f=`brightness(${b}%) contrast(${c}%) blur(${bl}px) hue-rotate(${h}deg)`;
+  img.style.filter=f;
+  document.getElementById('css').textContent=`filter: ${f};`;
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',update));
+update();
+</script>
+</body>
+</html>
